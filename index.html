@@ -2,99 +2,317 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>BD Medical Research and Consultancy - Invoice</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical Journal Manuscript & Gallery Proof Generator v2</title>
 <style>
-body{font-family:"Times New Roman",serif;background:#f2f2f2;margin:0;padding:20px}
-.container{max-width:900px;margin:auto;background:#fff;padding:20px;border:2px solid #000}
-input,button{width:100%;padding:8px;margin:6px 0;box-sizing:border-box}
-.flex{display:flex;gap:10px}.flex>div{flex:1}
-.receipt{border:1px solid #000;padding:15px;margin-top:20px}
-.center{text-align:center}
-img.logo{width:120px;height:120px;object-fit:cover}
-table{width:100%}
+*{box-sizing:border-box}
+body{margin:0;background:#eef1f5;color:#222;font-family:Arial,sans-serif}
+.appbar{background:#17365d;color:#fff;padding:16px 22px}
+.appbar h1{margin:0;font-size:21px}.appbar p{margin:5px 0 0;font-size:12px;opacity:.9}
+.layout{display:grid;grid-template-columns:400px 1fr;min-height:calc(100vh - 74px)}
+.editor{background:#fff;border-right:1px solid #d8d8d8;padding:18px;overflow:auto;height:calc(100vh - 74px);position:sticky;top:0}
+.preview-wrap{padding:22px;overflow:auto}
+.section{margin:20px 0 8px;color:#17365d;font-weight:700;border-bottom:1px solid #ddd;padding-bottom:6px}
+label{display:block;font-size:12px;font-weight:700;margin:9px 0 4px}
+input,textarea,select{width:100%;padding:8px 9px;border:1px solid #c9cfd6;border-radius:5px;font-size:12px;background:#fff}
+textarea{min-height:75px;resize:vertical}
+button{border:0;border-radius:5px;padding:9px 12px;margin:6px 4px 0 0;cursor:pointer;font-weight:700;font-size:12px}
+.primary{background:#17365d;color:#fff}.success{background:#198754;color:#fff}.secondary{background:#6c757d;color:#fff}.danger{background:#dc3545;color:#fff}
+.card{border:1px solid #ddd;background:#fafafa;border-radius:6px;padding:10px;margin:8px 0}
+.small{font-size:10px;color:#666}
+.preview-tools{background:#fff;padding:10px;border-radius:6px;margin-bottom:15px;position:sticky;top:10px;z-index:5}
+.paper{width:210mm;min-height:297mm;background:#fff;margin:0 auto 20px;box-shadow:0 2px 12px rgba(0,0,0,.14);padding:16mm 17mm 20mm;position:relative}
+.paper-header{font-size:8.5pt;border-bottom:1px solid #555;padding-bottom:5px;margin-bottom:10px}
+.header-left{text-align:left}.header-center{text-align:center}.header-right{text-align:right}
+.logo{max-height:45px;max-width:170px;display:block;margin:0 auto 5px}
+.article-type{text-align:center;font-size:8.5pt;font-weight:700;text-transform:uppercase}
+.paper h1{font-family:"Times New Roman",serif;text-align:center;font-size:19pt;line-height:1.25;margin:8px 0 9px}
+.authors,.affiliation,.corr{text-align:center;font-family:"Times New Roman",serif}
+.authors{font-size:10.5pt}.affiliation{font-size:8.5pt;line-height:1.35;margin-top:4px}.corr{font-size:8pt;margin-top:5px}
+.history{border:1px solid #aaa;padding:7px;margin:10px 0;font-family:"Times New Roman",serif;font-size:8pt}
+.history strong{font-size:8.5pt}.online{display:inline-block;border:1px solid #555;padding:3px 6px;font-size:7.5pt;font-weight:700;margin-top:5px}
+.abstract{margin-top:12px}
+.paper h2{font-family:"Times New Roman",serif;font-size:10.5pt;margin:10px 0 4px;text-transform:uppercase}
+.paper p{font-family:"Times New Roman",serif;font-size:9pt;line-height:1.4;text-align:justify;margin:0 0 6px;white-space:pre-wrap}
+.keywords{font-family:"Times New Roman",serif;font-size:8.5pt;margin-top:5px}
+.citation{border:1px solid #aaa;padding:6px;margin:10px 0;font:8pt "Times New Roman",serif}
+.qrbox{text-align:center;margin:8px 0}.qrbox img{width:72px;height:72px}
+.columns{column-count:2;column-gap:8mm;margin-top:4px}
+.columns h2,.columns p,.columns .block,.columns .table-block,.columns .figure-block{break-inside:avoid}
+.table-block,.figure-block{break-inside:avoid;margin:7px 0}
+.table-block{column-span:all;margin:10px 0}
+.figure-block{column-span:all;text-align:center;margin:10px 0}
+.table-block table{width:100%;border-collapse:collapse;font:8pt "Times New Roman",serif}
+.table-block th,.table-block td{border:1px solid #555;padding:3px 4px;vertical-align:top}
+.table-block th{font-weight:700}
+.caption{font:8pt "Times New Roman",serif;text-align:left;margin:3px 0 0}
+.figure-block img{max-width:100%;max-height:105mm;object-fit:contain}
+.refs{font:8pt "Times New Roman",serif;line-height:1.35;white-space:pre-wrap}
+.footer{position:absolute;bottom:8mm;left:17mm;right:17mm;border-top:1px solid #999;padding-top:4px;display:flex;justify-content:space-between;font-size:7.5pt}
+.page-break{break-before:page;page-break-before:always}
+.cover-break{page-break-after:always}
+@media print{
+ body{background:#fff}.appbar,.editor,.preview-tools{display:none!important}.preview-wrap{padding:0}.paper{box-shadow:none;margin:0;width:210mm;min-height:297mm;page-break-after:always}.paper:last-child{page-break-after:auto}
+}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.editor{position:static;height:auto}.paper{transform-origin:top left}}
 </style>
 </head>
 <body>
-<div class="container">
-<h2>BD Medical Research and Consultancy</h2>
-<input id="receiptNo" placeholder="Receipt No">
-<input id="name" placeholder="Client Name">
-<div class="flex">
-<div><input id="contract" placeholder="Contract Amount"></div>
-<div><input id="paid" placeholder="Paid Amount"></div>
+<div class="appbar">
+<h1>Medical Journal Manuscript & Gallery Proof Generator — Version 2</h1>
+<p>Manuscript • Gallery Proof • Tables • Figures • Logo • Two-column Layout • Online First • QR • Citation</p>
 </div>
-<input id="purpose" placeholder="Purpose">
-<input id="amountText" placeholder="Amount in Words">
-<input id="date" type="date">
 
-<h3>Article Titles</h3>
-<div id="items"></div>
-<button onclick="addItem()">+ Add Article</button>
+<div class="layout">
+<aside class="editor">
 
-<p>Logo</p><input type="file" onchange="loadLogo(event)">
-<p>Signature</p><input type="file" onchange="loadSign(event)">
-<p>Received By Photo</p><input type="file" onchange="loadPhoto(event)">
-<button onclick="generateReceipt()">Generate Invoice</button>
+<div class="section">1. Journal & Article</div>
+<label>Journal Name</label><input id="journal" value="BD Medical Research Journal of Clinical Sciences" oninput="render()">
+<label>ISSN / eISSN</label><input id="issn" oninput="render()">
+<label>Volume</label><input id="volume" value="1" oninput="render()">
+<label>Issue</label><input id="issue" value="1" oninput="render()">
+<label>Year</label><input id="year" value="2026" oninput="render()">
+<label>Article ID</label><input id="articleId" placeholder="BMRJCS-2026-001" oninput="render()">
+<label>DOI</label><input id="doi" placeholder="10.xxxx/xxxxx" oninput="render()">
+<label>Article URL / Online First URL</label><input id="url" placeholder="https://example.com/article/001" oninput="render()">
+<label>Article Type</label>
+<select id="articleType" onchange="render()">
+<option>Original Article</option><option>Review Article</option><option>Systematic Review</option>
+<option>Meta-analysis</option><option>Case Report</option><option>Case Series</option>
+<option>Short Communication</option><option>Editorial</option><option>Letter to the Editor</option>
+</select>
 
-<div class="receipt">
-<div class="center">
-<img id="receiptLogo" class="logo" src="">
-<h2>JOURNAL INVOICE / MONEY RECEIPT</h2>
+<div class="section">2. Journal Logo</div>
+<input id="logoInput" type="file" accept="image/*" onchange="loadLogo(event)">
+<button class="secondary" onclick="clearLogo()">Remove Logo</button>
+
+<div class="section">3. Header & Footer</div>
+<label>Header Position</label>
+<select id="headerPos" onchange="render()"><option value="header-left">Left</option><option value="header-center">Center</option><option value="header-right">Right</option></select>
+<label>Header Text</label><input id="headerText" placeholder="Journal Name | Running Title" oninput="render()">
+<label>Footer Left</label><input id="footerLeft" placeholder="Journal Name" oninput="render()">
+<label>Footer Center</label><input id="footerCenter" placeholder="DOI / Article ID" oninput="render()">
+<label>Footer Right</label><input id="footerRight" value="Page" oninput="render()">
+
+<div class="section">4. Authors & Affiliations</div>
+<div id="authors"></div>
+<button class="secondary" onclick="addAuthor()">+ Add Author</button>
+
+<div class="section">5. Corresponding Author</div>
+<label>Name</label><input id="corrName" oninput="render()">
+<label>Email</label><input id="corrEmail" oninput="render()">
+
+<div class="section">6. Article History</div>
+<label>Received</label><input id="received" type="date" oninput="render()">
+<label>Revised</label><input id="revised" type="date" oninput="render()">
+<label>Accepted</label><input id="accepted" type="date" oninput="render()">
+<label>Online First</label><select id="onlineFirst" onchange="render()"><option value="No">No</option><option value="Yes">Yes</option></select>
+<label>Online First Date</label><input id="onlineDate" type="date" oninput="render()">
+
+<div class="section">7. Manuscript</div>
+<label>Title</label><input id="title" oninput="render()">
+<label>Running Title</label><input id="runningTitle" oninput="render()">
+<label>Abstract</label><textarea id="abstract" oninput="render()"></textarea>
+<label>Keywords</label><input id="keywords" oninput="render()">
+<label>Introduction</label><textarea id="intro" oninput="render()"></textarea>
+<label>Methods</label><textarea id="methods" oninput="render()"></textarea>
+<label>Results</label><textarea id="results" oninput="render()"></textarea>
+<label>Discussion</label><textarea id="discussion" oninput="render()"></textarea>
+<label>Conclusion</label><textarea id="conclusion" oninput="render()"></textarea>
+<label>Limitations</label><textarea id="limitations" oninput="render()"></textarea>
+<label>Funding</label><textarea id="funding" oninput="render()"></textarea>
+<label>Conflict of Interest</label><textarea id="conflict" oninput="render()"></textarea>
+<label>Ethical Approval</label><textarea id="ethics" oninput="render()"></textarea>
+<label>Acknowledgments</label><textarea id="ack" oninput="render()"></textarea>
+
+<div class="section">8. Tables</div>
+<div id="tables"></div>
+<button class="secondary" onclick="addTable()">+ Add Table</button>
+
+<div class="section">9. Figures</div>
+<div id="figures"></div>
+<button class="secondary" onclick="addFigure()">+ Add Figure</button>
+
+<div class="section">10. Citation & References</div>
+<label>Citation Style</label>
+<select id="citationStyle" onchange="render()">
+<option value="Vancouver">Vancouver</option><option value="AMA">AMA</option><option value="APA">APA 7th</option><option value="Harvard">Harvard</option>
+</select>
+<label>Volume / Pages</label><input id="pages" placeholder="1(1):1-10" oninput="render()">
+<label>References</label><textarea id="references" placeholder="1. Author. Article title. Journal. Year;Volume:Pages." oninput="render()"></textarea>
+
+<button class="primary" onclick="render()">↻ Update Proof</button>
+<button class="success" onclick="window.print()">🖨 Print / Save PDF</button>
+<button class="danger" onclick="resetAll()">Clear All</button>
+
+</aside>
+
+<main class="preview-wrap">
+<div class="preview-tools">
+<strong>Gallery Proof Preview</strong>
+<button class="success" onclick="window.print()">Generate / Save PDF</button>
+<button class="primary" onclick="downloadHTML()">Download HTML</button>
 </div>
-<p><b>Receipt:</b> <span id="rNo"></span></p>
-<p><b>Client:</b> <span id="rName"></span></p>
-<p><b>Purpose:</b> <span id="rPurpose"></span></p>
-<p><b>Date:</b> <span id="rDate"></span></p>
-<ul id="rArticles"></ul>
-<hr>
-<table>
-<tr>
-<td align="center">
-<img id="signPreview" style="width:180px;height:80px;display:none"><br>
-_____________________<br><b>Received By</b><br>Rakib Joy
-</td>
-<td align="center">
-<img id="photoPreview" style="width:120px;height:140px;border:1px solid #000;display:none;object-fit:cover"><br>
-Passport Size Photo
-</td>
-</tr>
-</table>
+
+<div id="preview"></div>
+</main>
 </div>
-</div>
+
 <script>
-let count=0;
-function addItem(){
- const d=document.createElement('div');
- d.innerHTML='<input placeholder="Article Title">';
- document.getElementById('items').appendChild(d);
+let logoData="";
+let authorSeq=0, tableSeq=0, figureSeq=0;
+
+function esc(s){
+ return String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 }
-addItem();
+function v(id){return document.getElementById(id)?.value?.trim()||""}
+function dateFmt(x){if(!x)return "—";let d=new Date(x+"T00:00:00");return d.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"})}
+function addAuthor(data={}){
+ authorSeq++;
+ const id=authorSeq;
+ const d=document.createElement("div");d.className="card";d.id="author-"+id;
+ d.innerHTML=`<label>Author Name</label><input class="an" value="${esc(data.name||"")}" oninput="render()">
+<label>Degree / Designation</label><input class="ad" value="${esc(data.degree||"")}" oninput="render()">
+<label>Affiliation</label><textarea class="aa" oninput="render()">${esc(data.aff||"")}</textarea>
+<button class="danger" onclick="this.parentElement.remove();render()">Remove</button>`;
+ document.getElementById("authors").appendChild(d);render();
+}
+function addTable(){
+ tableSeq++;
+ const id=tableSeq;
+ const d=document.createElement("div");d.className="card";d.id="table-"+id;
+ d.innerHTML=`<label>Table Caption</label><input class="tc" placeholder="Table ${id}. Title" oninput="render()">
+<label>Table Data</label><textarea class="td" placeholder="Variable\tGroup A\tGroup B\nAge\t45.2 ± 8.1\t46.1 ± 7.9\nMale\t30 (60.0%)\t28 (56.0%)" oninput="render()"></textarea>
+<div class="small">Paste tab-separated data. First row is treated as table header.</div>
+<button class="danger" onclick="this.parentElement.remove();render()">Remove Table</button>`;
+ document.getElementById("tables").appendChild(d);render();
+}
+function addFigure(){
+ figureSeq++;
+ const id=figureSeq;
+ const d=document.createElement("div");d.className="card";d.id="figure-"+id;
+ d.innerHTML=`<label>Figure Caption</label><input class="fc" placeholder="Figure ${id}. Caption" oninput="render()">
+<label>Figure Image</label><input class="fi" type="file" accept="image/*" onchange="loadFigure(this)">
+<img class="thumb" style="display:none;max-width:100%;margin-top:6px">
+<button class="danger" onclick="this.parentElement.remove();render()">Remove Figure</button>`;
+ document.getElementById("figures").appendChild(d);render();
+}
 function loadLogo(e){
- let u=URL.createObjectURL(e.target.files[0]);
- document.getElementById('receiptLogo').src=u;
+ const f=e.target.files[0];if(!f)return;
+ const r=new FileReader();r.onload=()=>{logoData=r.result;render()};r.readAsDataURL(f);
 }
-function loadSign(e){
- let u=URL.createObjectURL(e.target.files[0]);
- let i=document.getElementById('signPreview');
- i.src=u;i.style.display='block';
+function clearLogo(){logoData="";document.getElementById("logoInput").value="";render()}
+function loadFigure(input){
+ const f=input.files[0];if(!f)return;
+ const r=new FileReader();r.onload=()=>{input.parentElement.querySelector(".thumb").src=r.result;input.parentElement.querySelector(".thumb").style.display="block";input.parentElement.dataset.img=r.result;render()};r.readAsDataURL(f);
 }
-function loadPhoto(e){
- let u=URL.createObjectURL(e.target.files[0]);
- let i=document.getElementById('photoPreview');
- i.src=u;i.style.display='block';
-}
-function generateReceipt(){
- rNo.textContent=receiptNo.value;
- rName.textContent=name.value;
- rPurpose.textContent=purpose.value;
- rDate.textContent=date.value;
- let ul=document.getElementById('rArticles');
- ul.innerHTML='';
- document.querySelectorAll('#items input').forEach(x=>{
-   if(x.value){let li=document.createElement('li');li.textContent=x.value;ul.appendChild(li);}
+function tableHTML(){
+ let out="";
+ document.querySelectorAll("#tables .card").forEach((c,i)=>{
+  const cap=c.querySelector(".tc")?.value||`Table ${i+1}.`;
+  const raw=c.querySelector(".td")?.value||"";
+  if(!raw)return;
+  const rows=raw.split(/\n/).filter(x=>x.trim()).map(x=>x.split(/\t/));
+  if(!rows.length)return;
+  let h="<table><thead><tr>"+rows[0].map(x=>`<th>${esc(x)}</th>`).join("")+"</tr></thead><tbody>";
+  rows.slice(1).forEach(r=>{h+="<tr>"+r.map(x=>`<td>${esc(x)}</td>`).join("")+"</tr>"});
+  h+="</tbody></table>";
+  out+=`<div class="table-block"><div class="caption"><strong>${esc(cap)}</strong></div>${h}</div>`;
  });
+ return out;
 }
+function figureHTML(){
+ let out="";
+ document.querySelectorAll("#figures .card").forEach((c,i)=>{
+  const img=c.dataset.img||"";if(!img)return;
+  const cap=c.querySelector(".fc")?.value||`Figure ${i+1}.`;
+  out+=`<div class="figure-block"><img src="${img}" alt="${esc(cap)}"><div class="caption"><strong>${esc(cap)}</strong></div></div>`;
+ });
+ return out;
+}
+function citation(){
+ const authors=[...document.querySelectorAll("#authors .an")].map(x=>x.value.trim()).filter(Boolean);
+ const title=v("title")||"Manuscript Title", journal=v("journal")||"Medical Journal", year=v("year")||"2026", pg=v("pages");
+ let a=authors.join(", ");
+ const s=v("citationStyle");
+ if(s==="APA 7th")return `${a} (${year}). ${title}. ${journal}${pg?", "+pg:""}.`;
+ if(s==="Harvard")return `${a} (${year}) '${title}', ${journal}${pg?", "+pg:""}.`;
+ return `${a}. ${title}. ${journal}. ${year}${pg?";"+pg:""}.`;
+}
+function section(title,text){
+ if(!text)return "";
+ return `<h2>${esc(title)}</h2><p>${esc(text)}</p>`;
+}
+function render(){
+ const journal=v("journal")||"Medical Journal";
+ const head=v("headerText")||journal;
+ const logo=logoData?`<img class="logo" src="${logoData}" alt="Journal logo">`:"";
+ const authors=[...document.querySelectorAll("#authors .card")];
+ let an="",af="";
+ authors.forEach((c,i)=>{
+  const n=c.querySelector(".an")?.value.trim(), d=c.querySelector(".ad")?.value.trim(), a=c.querySelector(".aa")?.value.trim();
+  if(n)an+=(an?", ":"")+esc(n)+(d?`<sup>${i+1}</sup>`:"");
+  if(a)af+=`<sup>${i+1}</sup> ${esc(a)}<br>`;
+ });
+ const corr=v("corrName")?(`<strong>Corresponding Author:</strong> ${esc(v("corrName"))}${v("corrEmail")?" | "+esc(v("corrEmail")):""}`):"";
+ const hist=`Received: ${dateFmt(v("received"))} &nbsp; | &nbsp; Revised: ${dateFmt(v("revised"))} &nbsp; | &nbsp; Accepted: ${dateFmt(v("accepted"))}`;
+ const online=v("onlineFirst")==="Yes"?`<div class="online">ONLINE FIRST${v("onlineDate")?" • "+dateFmt(v("onlineDate")):""}</div>`:"";
+ const bodySections=
+   section("Introduction",v("intro"))+
+   section("Methods",v("methods"))+
+   section("Results",v("results"))+
+   tableHTML()+figureHTML()+
+   section("Discussion",v("discussion"))+
+   section("Conclusion",v("conclusion"))+
+   section("Limitations",v("limitations"))+
+   section("Funding",v("funding"))+
+   section("Conflict of Interest",v("conflict"))+
+   section("Ethical Approval",v("ethics"))+
+   section("Acknowledgments",v("ack"));
+ const qrTarget=v("url")||v("doi")||"";
+ const qr=qrTarget?`<div class="qrbox"><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(qrTarget)}"><div class="small">Scan to access the online article</div></div>`:"";
+ const footerL=v("footerLeft")||journal, footerC=v("footerCenter")||v("doi")||v("articleId"), footerR=v("footerRight")||"Page";
+ const cover=`<section class="paper cover-break">
+ <div class="paper-header ${v("headerPos")}">${logo}${esc(head)}</div>
+ <div class="article-type">${esc(v("articleType"))}</div>
+ <h1>${esc(v("title")||"Manuscript Title")}</h1>
+ <div class="authors">${an||"Author Name"}</div>
+ <div class="affiliation">${af||"Affiliation"}</div>
+ <div class="corr">${corr}</div>
+ <div class="history"><strong>Article History</strong><br>${hist}</div>
+ ${online}
+ <div class="abstract"><h2>Abstract</h2><p>${esc(v("abstract"))}</p><div class="keywords"><strong>Keywords:</strong> ${esc(v("keywords"))}</div></div>
+ <div class="citation"><strong>Recommended Citation:</strong><br>${esc(citation())}</div>
+ ${qr}
+ <div class="footer"><span>${esc(footerL)}</span><span>${esc(footerC)}</span><span>${esc(footerR)} 1</span></div>
+ </section>`;
+ const body=`<section class="paper">
+ <div class="paper-header ${v("headerPos")}">${esc(head)}</div>
+ <div class="columns">
+ ${bodySections}
+ <h2>References</h2><div class="refs">${esc(v("references"))}</div>
+ </div>
+ <div class="footer"><span>${esc(footerL)}</span><span>${esc(footerC)}</span><span>${esc(footerR)} 2</span></div>
+ </section>`;
+ document.getElementById("preview").innerHTML=cover+body;
+}
+function resetAll(){
+ if(!confirm("Clear the entire manuscript?"))return;
+ document.querySelectorAll("input,textarea").forEach(x=>{if(x.id!=="journal")x.value=""});
+ document.getElementById("authors").innerHTML="";
+ document.getElementById("tables").innerHTML="";
+ document.getElementById("figures").innerHTML="";
+ logoData="";authorSeq=tableSeq=figureSeq=0;
+ document.getElementById("logoInput").value="";
+ addAuthor();render();
+}
+function downloadHTML(){
+ const html="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+ const blob=new Blob([html],{type:"text/html;charset=utf-8"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="medical-journal-gallery-proof-v2.html";a.click();URL.revokeObjectURL(a.href);
+}
+addAuthor();
+render();
 </script>
 </body>
 </html>
